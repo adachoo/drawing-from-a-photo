@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/lora";
+@import "@fontsource-variable/lora/wght-italic.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Light values come from the Figma design. */
+:root {
+  --radius: 0.5625rem;
+  --background: #f8f6f1;
+  --foreground: #262923;
+  --card: #fffefb;
+  --card-foreground: #262923;
+  --popover: #fffefb;
+  --popover-foreground: #262923;
+  --primary: #b5442a;
+  --primary-foreground: #fffefb;
+  --secondary: #ece9e1;
+  --secondary-foreground: #262923;
+  --muted: #ece9e1;
+  --muted-foreground: #707169;
+  --accent: #ece9e1;
+  --accent-foreground: #262923;
+  --destructive: #a5261b;
+  --border: #dedcd3;
+  --input: #dedcd3;
+  --ring: #b5442a;
+  --stage: #edeae2;
+  --brand-text: #b5442a;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #1b1c19;
+  --foreground: #efece4;
+  --card: #21231f;
+  --card-foreground: #efece4;
+  --popover: #272924;
+  --popover-foreground: #efece4;
+  --primary: #c04f34;
+  --primary-foreground: #fffefb;
+  --secondary: #31332e;
+  --secondary-foreground: #efece4;
+  --muted: #31332e;
+  --muted-foreground: #a6a69c;
+  --accent: #31332e;
+  --accent-foreground: #efece4;
+  --destructive: #e5705f;
+  --border: #383a34;
+  --input: #43453e;
+  --ring: #d9755b;
+  --stage: #141512;
+  --brand-text: #e58a71;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora Variable", Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-stage: var(--stage);
+  --color-brand: var(--brand-text);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px); /* 7px, as in Figma */
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background font-sans text-foreground antialiased; }
+  button:not(:disabled) { cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { transition-duration: 0.01ms !important; }
+  }
+}

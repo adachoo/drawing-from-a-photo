@@ -1,0 +1,17 @@
+import logo from '@/assets/landing/logo.svg'
+import mask from '@/assets/landing/logo-mask.svg'
+import pupil from '@/assets/landing/logo-pupil.svg'
+
+export default function Logo() {
+  return (
+    <span className="relative block size-[38px] shrink-0 overflow-clip" aria-hidden="true">
+      <img src={logo} alt="" className="absolute inset-0 block max-w-none" />
+      <span
+        className="absolute top-[4.03px] left-[8.3px] block size-[21.4px]"
+        style={{ maskImage: `url("${mask}")`, maskRepeat: 'no-repeat', maskPosition: '-12.101px 7.366px', maskSize: '45.6px 15.2px' }}
+      >
+        <img src={pupil} alt="" className="block max-w-none" />
+      </span>
+    </span>
+  )
+}

@@ -1,0 +1,16 @@
+# Dependencies and builds
+node_modules
+dist
+dist-single
+
+# Secrets: never commit real keys (.env.example holds placeholders only)
+.env
+.env.local
+.env.*
+!.env.example
+
+# Logs, editors, macOS
+*.log
+.vscode
+.idea
+.DS_Store

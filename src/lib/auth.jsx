@@ -1,0 +1,53 @@
+import { createContext, useContext, useEffect, useState } from 'react'
+import { Navigate, Outlet, useLocation } from 'react-router'
+import { LoaderCircle } from 'lucide-react'
+import { previewMode, supabase } from './supabase'
+
+const AuthContext = createContext({ user: null, loading: true })
+export const useAuth = () => useContext(AuthContext)
+
+export function AuthProvider({ children }) {
+  const [state, setState] = useState({ user: null, loading: !!supabase })
+
+  useEffect(() => {
+    if (!supabase) return
+    const apply = (session) =>
+      setState((prev) => {
+        const user = session?.user ?? null
+        // token refreshes must not look like a different user
+        return !prev.loading && prev.user?.id === user?.id ? prev : { user, loading: false }
+      })
+    supabase.auth.getSession().then(
+      ({ data }) => apply(data.session),
+      () => apply(null),
+    )
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => apply(session))
+    return () => data.subscription.unsubscribe()
+  }, [])
+
+  return <AuthContext value={state}>{children}</AuthContext>
+}
+
+/** Only follow in-app paths. */
+export const safeNext = (next) => (next && /^\/(?![/\\])/.test(next) ? next : '/app')
+
+/** Error Supabase appends to the URL when an emailed link is invalid or expired. */
+export const linkError = () => new URLSearchParams(location.hash.slice(1)).get('error_description')
+
+export function FullPageSpinner() {
+  return (
+    <div className="grid min-h-svh place-items-center" role="status" aria-label="Loading">
+      <LoaderCircle className="size-6 animate-spin text-muted-foreground" />
+    </div>
+  )
+}
+
+export function RequireAuth() {
+  const { user, loading } = useAuth()
+  const loc = useLocation()
+  if (previewMode || user) return <Outlet />
+  if (loading) return <FullPageSpinner />
+  const error = linkError()
+  const hash = error ? '' : loc.hash
+  return <Navigate to={`/?next=${encodeURIComponent(loc.pathname + hash)}`} state={{ error }} replace />
+}

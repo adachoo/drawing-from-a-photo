@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23ece3cf%22%2F%3E%3Cpath%20d%3D%22M7%2024%20L25%208%20M7%2019%20L20%208%20M12%2024%20L25%2013%20M7%2014%20L14%208%22%20stroke%3D%22%231d1a17%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drawing from a Photo</title>
+    <meta name="description" content="Turn a photo into a hand-drawn etching or pencil drawing, right in your browser. Your photos are never uploaded." />
+    <meta name="theme-color" content="#1d1a17" />
+    <meta property="og:title" content="Drawing from a Photo" />
+    <meta property="og:description" content="Turn a photo into a hand-drawn etching or pencil drawing, right in your browser." />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      try {
+        var t = localStorage.getItem('dfap-theme')
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark')
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
