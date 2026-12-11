@@ -1,40 +1,20 @@
-import { Link } from 'react-router'
-import { ArrowLeft, ArrowRight, Megaphone, TrendingUp, Users } from 'lucide-react'
+import { ArrowRight, Megaphone, TrendingUp, Users } from 'lucide-react'
 import drawing from '@/assets/blog/art-as-capital/drawing.webp'
 import model from '@/assets/blog/art-as-capital/model.webp'
 import painting from '@/assets/blog/art-as-capital/painting.webp'
 import room from '@/assets/blog/art-as-capital/room.webp'
 import tshirt from '@/assets/blog/art-as-capital/tshirt.webp'
+import { CallToAction, caption, column, eyebrow, Figure, NextPost, P, PostHeader, wide } from '@/components/blog/Prose'
 import BeforeAfter from '@/components/landing/BeforeAfter'
-import { Button } from '@/components/ui/button'
-import { useAuth } from '@/lib/auth'
-import { formatDate, posts } from '@/pages/blog/posts'
+import { posts } from '@/pages/blog/posts'
 
 const post = posts.find((p) => p.slug === 'art-as-capital')
-
-const column = 'mx-auto w-full max-w-[680px] px-5 sm:px-0'
-const wide = 'mx-auto w-full max-w-[1000px] px-5 sm:px-10'
-const eyebrow = 'text-[11px] leading-[13px] font-semibold tracking-[1.7px] text-brand uppercase'
-const caption = 'text-[13px] leading-5 text-muted-foreground'
 
 const steps = [
   { id: 'step-1', n: '01', short: 'The original', img: painting },
   { id: 'step-2', n: '02', short: 'The drawing', img: drawing },
   { id: 'step-3', n: '03', short: 'The product', img: tshirt },
 ]
-
-function P({ children, lead }) {
-  return <p className={lead ? 'text-lg leading-[30px] sm:text-xl sm:leading-[34px]' : 'leading-[28px] sm:text-[17px] sm:leading-[30px]'}>{children}</p>
-}
-
-function Figure({ src, width, height, alt, children, className = '', imgClassName = '' }) {
-  return (
-    <figure className={`flex flex-col gap-3 ${className}`}>
-      <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" className={`w-full rounded-[10px] bg-muted object-cover ${imgClassName}`} />
-      <figcaption className={caption}>{children}</figcaption>
-    </figure>
-  )
-}
 
 function StepHeading({ id, n, children }) {
   return (
@@ -86,79 +66,10 @@ const benefits = [
   },
 ]
 
-function CallToAction() {
-  const { user } = useAuth()
-  return (
-    <section aria-labelledby="cta-title" className={wide}>
-      <div className="grid items-center gap-10 overflow-hidden rounded-[14px] bg-[#262923] p-7 text-[#f8f6f1] sm:p-12 md:grid-cols-[minmax(0,1fr)_240px] lg:gap-14 lg:p-16">
-        <div className="flex flex-col gap-5">
-          <p className="text-[11px] leading-[13px] font-semibold tracking-[1.7px] text-[#e58a71] uppercase">Your first drop</p>
-          <h2 id="cta-title" className="font-serif text-[clamp(28px,4.4vw,44px)] leading-[1.15]">
-            Stop hiding your art in a drawer—start making money from it!
-          </h2>
-          <p className="leading-[28px] opacity-80">
-            You don’t have to choose between being a “real artist” and making money. Using technology to transform your own work is
-            the easiest way to unlock the potential you already hold in your hands.
-          </p>
-          <ol className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
-            {['Take a photo of your painting', 'Upload it to our app', 'Download a print-ready file'].map((t, i) => (
-              <li key={t} className="flex items-center gap-2">
-                <span className="grid size-6 place-items-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground">{i + 1}</span>
-                {t}
-              </li>
-            ))}
-          </ol>
-          <p className="leading-[28px] opacity-80">
-            Watch it transform into a print-ready graphic in just a few seconds. Log in, download the file, and release your first
-            original drop.
-          </p>
-          <div className="mt-2 flex flex-wrap gap-3">
-            <Button asChild className="h-[54px] px-7 font-semibold">
-              <Link to="/app">
-                Upload your painting <ArrowRight />
-              </Link>
-            </Button>
-            {user ? (
-              <Button asChild variant="outline" className="h-[54px] border-[#f8f6f1]/40 bg-transparent px-7 text-[#f8f6f1] shadow-none hover:bg-[#f8f6f1]/10 hover:text-[#f8f6f1]">
-                <Link to="/gallery">My drawings</Link>
-              </Button>
-            ) : (
-              <Button asChild variant="outline" className="h-[54px] border-[#f8f6f1]/40 bg-transparent px-7 text-[#f8f6f1] shadow-none hover:bg-[#f8f6f1]/10 hover:text-[#f8f6f1]">
-                <Link to="/signup?next=%2Fapp">Create an account</Link>
-              </Button>
-            )}
-          </div>
-        </div>
-        <img
-          src={drawing}
-          width={866}
-          height={1140}
-          alt=""
-          loading="lazy"
-          className="w-full rotate-2 rounded-[6px] shadow-2xl ring-8 ring-[#f8f6f1] max-md:mx-auto max-md:max-w-[220px]"
-        />
-      </div>
-    </section>
-  )
-}
-
 export default function ArtAsCapital() {
   return (
     <article className="flex flex-col gap-10 pt-4 pb-20 sm:gap-14 lg:pt-10 lg:pb-28">
-      <title>{`${post.title} · Drawing from a Photo`}</title>
-      <meta name="description" content={post.excerpt} />
-
-      {/* Title */}
-      <header className={`${column} flex flex-col gap-[22px]`}>
-        <Link to="/blog" className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
-          <ArrowLeft className="size-4" /> All posts
-        </Link>
-        <p className={eyebrow}>{post.series}  ·  For artists</p>
-        <h1 className="font-serif text-[clamp(40px,9.5vw,64px)] leading-[1.1] font-normal">{post.title}</h1>
-        <p className="text-[11px] leading-[13px] font-medium text-muted-foreground">
-          {formatDate(post.date)}  ·  {post.readingTime}
-        </p>
-      </header>
+      <PostHeader post={post} tag="For artists" />
 
       {/* Intro */}
       <div className={`${column} flex flex-col gap-6`}>
@@ -278,8 +189,24 @@ export default function ArtAsCapital() {
       </ul>
 
       <div className="pt-4 sm:pt-8">
-        <CallToAction />
+        <CallToAction
+          kicker="Your first drop"
+          title="Stop hiding your art in a drawer—start making money from it!"
+          steps={['Take a photo of your painting', 'Upload it to our app', 'Download a print-ready file']}
+          image={{ src: drawing, width: 866, height: 1140 }}
+        >
+          <p className="leading-[28px] opacity-80">
+            You don’t have to choose between being a “real artist” and making money. Using technology to transform your own work is
+            the easiest way to unlock the potential you already hold in your hands.
+          </p>
+          <p className="leading-[28px] opacity-80">
+            Watch it transform into a print-ready graphic in just a few seconds. Log in, download the file, and release your first
+            original drop.
+          </p>
+        </CallToAction>
       </div>
+
+      <NextPost post={posts.find((p) => p.slug !== post.slug)} />
     </article>
   )
 }
