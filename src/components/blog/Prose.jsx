@@ -87,7 +87,7 @@ export function CallToAction({ kicker, title, steps, action = 'Upload your paint
           {...image}
           alt=""
           loading="lazy"
-          className="w-full rotate-2 rounded-[6px] shadow-2xl ring-8 ring-[#f8f6f1] max-md:mx-auto max-md:max-w-[220px]"
+          className="w-full -rotate-5 rounded-[6px] shadow-2xl ring-8 ring-[#f8f6f1] max-md:mx-auto max-md:max-w-[220px]"
         />
       </div>
     </section>
