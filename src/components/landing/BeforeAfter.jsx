@@ -22,7 +22,17 @@ function HandleIcon() {
  * The divider position lives in the `--pos` CSS variable and is written
  * straight to the DOM (once per frame) so dragging never re-renders React.
  */
-export default function BeforeAfter({ before, after, beforeAlt, afterAlt, width, height, className = '' }) {
+export default function BeforeAfter({
+  before,
+  after,
+  beforeAlt,
+  afterAlt,
+  width,
+  height,
+  label = 'Compare the photo with the drawing',
+  valueText = 'Photo on the left, drawing on the right',
+  className = '',
+}) {
   const rootRef = useRef(null)
   const handleRef = useRef(null)
 
@@ -165,11 +175,11 @@ export default function BeforeAfter({ before, after, beforeAlt, afterAlt, width,
         ref={handleRef}
         role="slider"
         tabIndex={0}
-        aria-label="Compare the photo with the drawing"
+        aria-label={label}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={50}
-        aria-valuetext="Photo on the left, drawing on the right"
+        aria-valuetext={valueText}
         className="absolute top-1/2 left-(--pos) size-11 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize rounded-full shadow-[0_4px_14px_rgba(0,0,0,.35)] transition-[scale,box-shadow] duration-150 outline-none hover:scale-108 group-data-dragging:scale-108 focus-visible:ring-3 focus-visible:ring-[#FFB700] sm:size-12"
       >
         <HandleIcon />
