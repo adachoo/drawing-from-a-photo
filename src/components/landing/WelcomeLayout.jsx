@@ -1,5 +1,7 @@
 import { Link, Outlet, useLocation } from 'react-router'
-import hero from '@/assets/landing/hero.png'
+import heroAfter from '@/assets/landing/hero-after.png'
+import heroBefore from '@/assets/landing/hero-before.png'
+import BeforeAfter from '@/components/landing/BeforeAfter'
 import Logo from '@/components/Logo'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/lib/auth'
@@ -64,12 +66,14 @@ export default function WelcomeLayout() {
             Turn a moment you love into something you create. <br className="hidden sm:block" />
             Your next drawing starts with a photo.
           </p>
-          <img
-            src={hero}
-            width="730"
-            height="360"
-            alt="A portrait, half the original photo and half redrawn as a cross-hatched ink drawing"
-            className="aspect-[730/360] w-full rounded-[10px] object-cover"
+          <BeforeAfter
+            before={heroBefore}
+            after={heroAfter}
+            width={1460}
+            height={720}
+            beforeAlt="A painted Renaissance portrait of a young man with long red hair"
+            afterAlt="The same portrait redrawn as a cross-hatched ink drawing"
+            className="rounded-[10px]"
           />
           <div className="flex justify-between gap-4 text-[11px] leading-[13px] font-medium whitespace-pre text-muted-foreground">
             <p>{'01  /  A moment captured'}</p>
