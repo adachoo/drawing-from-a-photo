@@ -1,3 +1,4 @@
+import SmoothImage from '@/components/SmoothImage'
 import { Link } from 'react-router'
 import { ArrowRight } from 'lucide-react'
 import { gutter } from '@/components/landing/SiteChrome'
@@ -23,12 +24,10 @@ export default function BlogIndex() {
               to={`/blog/${post.slug}`}
               className="group grid overflow-hidden rounded-[10px] border bg-card transition-shadow hover:shadow-lg md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]"
             >
-              <div className="overflow-hidden bg-muted">
-                <img
-                  {...post.cover}
-                  className="aspect-[4/3] size-full object-cover transition-transform duration-500 group-hover:scale-[1.03] md:aspect-auto md:max-h-[460px]"
-                />
-              </div>
+              <SmoothImage
+                {...post.cover}
+                className="aspect-[4/3] md:aspect-auto md:h-full md:max-h-[460px]"
+              />
               <div className="flex flex-col justify-center gap-4 p-6 sm:p-10 lg:p-14">
                 <p className="text-[11px] leading-[13px] font-semibold tracking-[1.7px] text-brand uppercase">{post.series}</p>
                 <h2 className="font-serif text-[clamp(28px,4vw,42px)] leading-[1.15]">{post.title}</h2>

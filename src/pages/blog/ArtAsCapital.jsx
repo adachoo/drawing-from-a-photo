@@ -6,6 +6,7 @@ import room from '@/assets/blog/art-as-capital/room.webp'
 import tshirt from '@/assets/blog/art-as-capital/tshirt.webp'
 import { CallToAction, caption, column, eyebrow, Figure, NextPost, P, PostHeader, wide } from '@/components/blog/Prose'
 import BeforeAfter from '@/components/landing/BeforeAfter'
+import SmoothImage from '@/components/SmoothImage'
 import { posts } from '@/pages/blog/posts'
 
 const post = posts.find((p) => p.slug === 'art-as-capital')
@@ -33,7 +34,7 @@ function ProcessStrip() {
         {steps.map((s, i) => (
           <li key={s.id} className="relative">
             <a href={`#${s.id}`} className="group flex flex-col gap-3 rounded-[10px]">
-              <img src={s.img} width={866} height={1140} alt="" className="aspect-[4/5] w-full rounded-[10px] bg-muted object-cover transition-opacity group-hover:opacity-85" />
+              <SmoothImage src={s.img} width={866} height={1140} alt="" className="aspect-[4/5] w-full rounded-[10px]" />
               <span className="text-[11px] leading-[13px] font-medium whitespace-pre text-muted-foreground group-hover:text-foreground">
                 {`${s.n}  /  ${s.short}`}
               </span>
@@ -101,7 +102,8 @@ export default function ArtAsCapital() {
         height={1411}
         alt="A large abstract painting in grey, black and ochre hanging above a wooden sideboard in a bright, modern room"
         className={wide}
-        imgClassName="aspect-[4/3] object-[50%_40%]"
+        frameClassName="aspect-[4/3]"
+        imgClassName="object-[50%_40%]"
       >
         A large-format painting in an interior space—impressive, but by its very nature unique and accessible to only one viewer.
       </Figure>

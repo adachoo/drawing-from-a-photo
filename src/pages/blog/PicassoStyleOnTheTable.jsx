@@ -7,6 +7,7 @@ import plateWhite from '@/assets/blog/picasso-style-on-the-table/plate-white.web
 import vase from '@/assets/blog/picasso-style-on-the-table/vase.webp'
 import { CallToAction, caption, column, Figure, NextPost, P, PostHeader, wide } from '@/components/blog/Prose'
 import BeforeAfter from '@/components/landing/BeforeAfter'
+import SmoothImage from '@/components/SmoothImage'
 import { posts } from '@/pages/blog/posts'
 
 const post = posts.find((p) => p.slug === 'picasso-style-on-the-table')
@@ -26,7 +27,7 @@ function ProcessStrip() {
       <ol className="grid grid-cols-3 gap-3 sm:gap-6">
         {process.map((s, i) => (
           <li key={s.n} className="relative flex flex-col gap-3">
-            <img src={s.src} width={s.width} height={s.height} alt="" loading="lazy" className="aspect-square w-full rounded-[10px] bg-muted object-cover" />
+            <SmoothImage src={s.src} width={s.width} height={s.height} alt="" className="aspect-square w-full rounded-[10px]" />
             <span className="text-[11px] leading-[13px] font-medium whitespace-pre text-muted-foreground">{`${s.n}  /  ${s.short}`}</span>
             {i < process.length - 1 && (
               <ArrowRight aria-hidden="true" className="absolute top-[calc(50%-1rem)] -right-[18px] z-10 size-6 rounded-full bg-background p-1 text-brand max-sm:hidden" />

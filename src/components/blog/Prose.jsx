@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
+import SmoothImage from '@/components/SmoothImage'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/lib/auth'
 import { formatDate } from '@/pages/blog/posts'
@@ -15,10 +16,11 @@ export function P({ children, lead }) {
   return <p className={lead ? 'text-lg leading-[30px] sm:text-xl sm:leading-[34px]' : 'leading-[28px] sm:text-[17px] sm:leading-[30px]'}>{children}</p>
 }
 
-export function Figure({ src, width, height, alt, children, className = '', imgClassName = '' }) {
+/** `frameClassName` sizes the frame (e.g. an aspect ratio); `imgClassName` styles the image (e.g. object position). */
+export function Figure({ src, width, height, alt, children, className = '', frameClassName = '', imgClassName = '' }) {
   return (
     <figure className={`flex flex-col gap-3 ${className}`}>
-      <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" className={`w-full rounded-[10px] bg-muted object-cover ${imgClassName}`} />
+      <SmoothImage src={src} width={width} height={height} alt={alt} decoding="async" className={`w-full rounded-[10px] ${frameClassName}`} imgClassName={imgClassName} />
       {children && <figcaption className={caption}>{children}</figcaption>}
     </figure>
   )
