@@ -1,6 +1,6 @@
 import { Link, Outlet, useLocation } from 'react-router'
-import heroAfter from '@/assets/landing/hero-after.png'
-import heroBefore from '@/assets/landing/hero-before.png'
+import heroAfter from '@/assets/landing/hero-after.webp'
+import heroBefore from '@/assets/landing/hero-before.webp'
 import BeforeAfter from '@/components/landing/BeforeAfter'
 import Logo from '@/components/Logo'
 import { Button } from '@/components/ui/button'
