@@ -5,7 +5,7 @@ import Logo from '@/components/Logo'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { useAuth } from '@/lib/auth'
-import { supabase } from '@/lib/supabase'
+import { requireSupabase } from '@/lib/supabase'
 import { useTheme } from '@/lib/theme'
 
 /** Header of the tool pages; `children` are the page's own actions. */
@@ -14,7 +14,7 @@ export default function AppHeader({ children }) {
   const [dark, toggleTheme] = useTheme()
 
   async function logOut() {
-    const { error } = await supabase.auth.signOut({ scope: 'local' })
+    const { error } = await (await requireSupabase()).auth.signOut({ scope: 'local' })
     if (error) toast.error(error.message)
   }
 

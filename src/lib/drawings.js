@@ -8,7 +8,7 @@ const check = ({ data, error }) => {
   if (error) throw error
   return data
 }
-const bucket = (name) => requireSupabase().storage.from(name)
+const bucket = async (name) => (await requireSupabase()).storage.from(name)
 
 async function makeThumb(png, w, h) {
   const k = Math.min(1, THUMB_LONG / Math.max(w, h))
@@ -34,7 +34,7 @@ export function savedSize(image, maxSize) {
  * Files get a fresh name on every save and the old ones go last, so a failed save never damages a good one.
  */
 export async function saveDrawing({ user, renderer, image, presetId, settings, strokes, current, onProgress }) {
-  const sb = requireSupabase()
+  const sb = await requireSupabase()
   const id = current?.id ?? crypto.randomUUID()
   const dir = `${user.id}/${id}`
   const stamp = Date.now()
@@ -46,7 +46,7 @@ export async function saveDrawing({ user, renderer, image, presetId, settings, s
 
   const uploaded = []
   const upload = async (b, path, blob, contentType) => {
-    check(await bucket(b).upload(path, blob, { contentType }))
+    check(await (await bucket(b)).upload(path, blob, { contentType }))
     uploaded.push([b, path])
     return path
   }
@@ -79,41 +79,41 @@ export async function saveDrawing({ user, renderer, image, presetId, settings, s
         .select()
         .single(),
     )
-    if (current) await bucket('drawings').remove([current.drawing_path, current.thumb_path]).catch(() => {})
+    if (current) await (await bucket('drawings')).remove([current.drawing_path, current.thumb_path]).catch(() => {})
     return row
   } catch (e) {
-    await Promise.allSettled(uploaded.map(([b, p]) => bucket(b).remove([p])))
+    await Promise.allSettled(uploaded.map(async ([b, p]) => (await bucket(b)).remove([p])))
     throw e
   }
 }
 
 export async function listDrawings() {
   const rows = check(
-    await requireSupabase()
+    (await requireSupabase())
       .from('drawings')
       .select('id, title, width, height, updated_at, original_path, drawing_path, thumb_path')
       .order('updated_at', { ascending: false }),
   )
   if (!rows.length) return rows
-  const urls = check(await bucket('drawings').createSignedUrls(rows.map((r) => r.thumb_path), 3600))
+  const urls = check(await (await bucket('drawings')).createSignedUrls(rows.map((r) => r.thumb_path), 3600))
   const byPath = new Map(urls.map((u) => [u.path, u.signedUrl]))
   return rows.map((r) => ({ ...r, thumbUrl: byPath.get(r.thumb_path) }))
 }
 
 export async function getDrawing(id) {
-  const row = check(await requireSupabase().from('drawings').select().eq('id', id).maybeSingle())
+  const row = check(await (await requireSupabase()).from('drawings').select().eq('id', id).maybeSingle())
   if (!row) throw new Error('That drawing doesn’t exist any more.')
   return row
 }
 
-export const downloadOriginal = async (row) => check(await bucket('originals').download(row.original_path))
-export const downloadDrawing = async (row) => check(await bucket('drawings').download(row.drawing_path))
+export const downloadOriginal = async (row) => check(await (await bucket('originals')).download(row.original_path))
+export const downloadDrawing = async (row) => check(await (await bucket('drawings')).download(row.drawing_path))
 
 /** The row goes first: if a file delete then fails, it leaves an unseen file, never a broken gallery entry. */
 export async function deleteDrawing(row) {
-  check(await requireSupabase().from('drawings').delete().eq('id', row.id))
+  check(await (await requireSupabase()).from('drawings').delete().eq('id', row.id))
   await Promise.allSettled([
-    bucket('drawings').remove([row.drawing_path, row.thumb_path]),
-    row.original_path && bucket('originals').remove([row.original_path]),
+    bucket('drawings').then((b) => b.remove([row.drawing_path, row.thumb_path])),
+    row.original_path && bucket('originals').then((b) => b.remove([row.original_path])),
   ])
 }

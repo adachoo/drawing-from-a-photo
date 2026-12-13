@@ -5,15 +5,17 @@ import { linkError, safeNext, useAuth } from '@/lib/auth'
 import { requireSupabase } from '@/lib/supabase'
 
 async function login({ email, password }) {
-  const { error } = await requireSupabase().auth.signInWithPassword({ email, password })
+  const { error } = await (await requireSupabase()).auth.signInWithPassword({ email, password })
   if (error) throw error
 }
 
 export default function Home() {
-  const { user } = useAuth()
+  const { user, loading } = useAuth()
   const { search, state } = useLocation()
   const [params, setParams] = useSearchParams()
 
+  // until the session is known, don't show a signed-in user the login form
+  if (loading) return null
   if (user && params.has('next')) return <Navigate to={safeNext(params.get('next'))} replace />
 
   if (user) {

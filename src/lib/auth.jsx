@@ -1,28 +1,40 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router'
 import { LoaderCircle } from 'lucide-react'
-import { previewMode, supabase } from './supabase'
+import { configured, getSupabase, previewMode } from './supabase'
 
 const AuthContext = createContext({ user: null, loading: true })
 export const useAuth = () => useContext(AuthContext)
 
 export function AuthProvider({ children }) {
-  const [state, setState] = useState({ user: null, loading: !!supabase })
+  const [state, setState] = useState({ user: null, loading: configured })
 
   useEffect(() => {
-    if (!supabase) return
+    if (!configured) return
+    let unsubscribe = () => {}
+    let gone = false
     const apply = (session) =>
       setState((prev) => {
         const user = session?.user ?? null
         // token refreshes must not look like a different user
         return !prev.loading && prev.user?.id === user?.id ? prev : { user, loading: false }
       })
-    supabase.auth.getSession().then(
-      ({ data }) => apply(data.session),
+    getSupabase().then(
+      (sb) => {
+        if (gone) return
+        sb.auth.getSession().then(
+          ({ data }) => apply(data.session),
+          () => apply(null),
+        )
+        const { data } = sb.auth.onAuthStateChange((_event, session) => apply(session))
+        unsubscribe = () => data.subscription.unsubscribe()
+      },
       () => apply(null),
     )
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => apply(session))
-    return () => data.subscription.unsubscribe()
+    return () => {
+      gone = true
+      unsubscribe()
+    }
   }, [])
 
   return <AuthContext value={state}>{children}</AuthContext>

@@ -5,11 +5,12 @@ import { safeNext, useAuth } from '@/lib/auth'
 import { requireSupabase } from '@/lib/supabase'
 
 export default function SignUp() {
-  const { user } = useAuth()
+  const { user, loading } = useAuth()
   const { search } = useLocation()
   const [params] = useSearchParams()
   const [sentTo, setSentTo] = useState(null)
 
+  if (loading) return null
   if (user) return <Navigate to={safeNext(params.get('next'))} replace />
 
   if (sentTo) {
@@ -24,7 +25,7 @@ export default function SignUp() {
   }
 
   async function signUp({ email, password }) {
-    const { data, error } = await requireSupabase().auth.signUp({
+    const { data, error } = await (await requireSupabase()).auth.signUp({
       email,
       password,
       options: { emailRedirectTo: `${location.origin}/app` },

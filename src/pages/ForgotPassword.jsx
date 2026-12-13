@@ -6,7 +6,7 @@ export default function ForgotPassword() {
   const [sent, setSent] = useState(false)
 
   async function send({ email }) {
-    const { error } = await requireSupabase().auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/reset-password` })
+    const { error } = await (await requireSupabase()).auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/reset-password` })
     if (error) throw error
     setSent(true)
   }

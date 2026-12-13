@@ -20,7 +20,7 @@ export default function ResetPassword() {
   }
 
   async function save({ password }) {
-    const { error } = await requireSupabase().auth.updateUser({ password })
+    const { error } = await (await requireSupabase()).auth.updateUser({ password })
     if (error) throw error
     toast('Password changed')
     navigate('/app', { replace: true })
