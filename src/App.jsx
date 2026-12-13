@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
 import { Toaster } from 'sonner'
+import { Analytics } from '@vercel/analytics/react'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { AuthProvider, FullPageSpinner, RequireAuth } from '@/lib/auth'
 import WelcomeLayout from '@/components/landing/WelcomeLayout'
@@ -59,6 +60,7 @@ export default function App({ router }) {
             </Routes>
           </Suspense>,
         )}
+        <Analytics />
         <Toaster position="top-center" toastOptions={{ classNames: { toast: '!bg-popover !text-popover-foreground !border-border !font-sans' } }} />
       </TooltipProvider>
     </AuthProvider>
