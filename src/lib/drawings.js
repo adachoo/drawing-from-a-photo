@@ -109,8 +109,11 @@ export async function getDrawing(id) {
 export const downloadOriginal = async (row) => check(await bucket('originals').download(row.original_path))
 export const downloadDrawing = async (row) => check(await bucket('drawings').download(row.drawing_path))
 
+/** The row goes first: if a file delete then fails, it leaves an unseen file, never a broken gallery entry. */
 export async function deleteDrawing(row) {
-  check(await bucket('drawings').remove([row.drawing_path, row.thumb_path]))
-  if (row.original_path) check(await bucket('originals').remove([row.original_path]))
   check(await requireSupabase().from('drawings').delete().eq('id', row.id))
+  await Promise.allSettled([
+    bucket('drawings').remove([row.drawing_path, row.thumb_path]),
+    row.original_path && bucket('originals').remove([row.original_path]),
+  ])
 }
