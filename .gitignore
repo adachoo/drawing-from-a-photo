@@ -21,3 +21,6 @@ dist-ssr
 
 # Source originals: commit only the optimised copies in src/
 new_assets
+
+# Original sample photos: commit only the optimised copies in src/assets/presets
+briefs/samples

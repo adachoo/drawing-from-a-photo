@@ -1,10 +1,10 @@
 import tonedGray from '@/assets/papers/toned-gray.png'
-import karolinaSrc from '@/assets/presets/karolina.webp'
-import karolinaThumb from '@/assets/presets/thumb-karolina.jpg'
-import kittensSrc from '@/assets/presets/kittens.webp'
-import kittensThumb from '@/assets/presets/thumb-kittens.jpg'
-import lufioSrc from '@/assets/presets/lufio.webp'
-import lufioThumb from '@/assets/presets/thumb-lufio.jpg'
+import roadsterSrc from '@/assets/presets/roadster.webp'
+import roadsterThumb from '@/assets/presets/thumb-roadster.jpg'
+import duskSrc from '@/assets/presets/dusk.webp'
+import duskThumb from '@/assets/presets/thumb-dusk.jpg'
+import sailboatSrc from '@/assets/presets/sailboat.webp'
+import sailboatThumb from '@/assets/presets/thumb-sailboat.jpg'
 
 export const DEFAULTS = {
   medium: 'ink',
@@ -40,9 +40,9 @@ export const PAPERS = [
 ]
 
 export const PRESETS = [
-  { id: 'karolina', name: 'Karolina', src: karolinaSrc, thumb: karolinaThumb },
-  { id: 'kittens', name: 'Kittens', src: kittensSrc, thumb: kittensThumb },
-  { id: 'lufio', name: 'Padres Lufio', src: lufioSrc, thumb: lufioThumb },
+  { id: 'roadster', name: 'Red roadster', src: roadsterSrc, thumb: roadsterThumb },
+  { id: 'dusk', name: 'Beach at dusk', src: duskSrc, thumb: duskThumb },
+  { id: 'sailboat', name: 'Sailboat', src: sailboatSrc, thumb: sailboatThumb },
 ]
 
 const rnd = (a, b) => a + Math.random() * (b - a)
