@@ -1,5 +1,5 @@
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router'
-import { Alternative, AuthForm, Field, Intro } from '@/components/auth/parts'
+import { Alternative, AlternativeButton, AuthForm, Field, Intro } from '@/components/auth/parts'
 import { Button } from '@/components/ui/button'
 import { isReturning, linkError, logOut, safeNext, useAuth } from '@/lib/auth'
 import { requireSupabase } from '@/lib/supabase'
@@ -34,17 +34,13 @@ export default function Home() {
     )
   }
 
+  const returning = isReturning()
   return (
     <>
-      {isReturning() ? (
+      {returning ? (
         <Intro title="Welcome back.">A little inspiration is waiting for you.<br />Log in to pick up where you left off.</Intro>
       ) : (
-        // the brief leaves 14px more air above the form here than on the "Welcome back." panel
-        <div className="mb-3.5">
-          <Intro title="Log in or create new account">
-            <span className="font-semibold">With this app, you can turn your photos into beautiful artistic sketches – something you’ll love!</span>
-          </Intro>
-        </div>
+        <Intro eyebrow={null} title="Log in or create new account" />
       )}
       <AuthForm
         submit="Login"
@@ -59,7 +55,11 @@ export default function Home() {
         <Field id="password" label="Password" type="password" autoComplete="current-password" placeholder="Enter your password" />
         <Link to="/forgot-password" className="self-end text-xs leading-[15px] font-medium text-brand hover:underline">Forgot Password?</Link>
       </AuthForm>
-      <Alternative prompt="New to Drawing from a Photo?" to={`/signup${search}`}>Sign Up</Alternative>
+      {returning ? (
+        <Alternative prompt="New to Drawing from a Photo?" to={`/signup${search}`}>Sign Up</Alternative>
+      ) : (
+        <AlternativeButton prompt="New to Drawing from a Photo?" to={`/signup${search}`}>Sign Up</AlternativeButton>
+      )}
     </>
   )
 }

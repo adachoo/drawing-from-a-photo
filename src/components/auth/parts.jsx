@@ -7,9 +7,9 @@ import { Label } from '@/components/ui/label'
 export function Intro({ eyebrow = 'Your creative space', title, children }) {
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-[11px] leading-[13px] font-semibold tracking-[1.5px] text-brand uppercase">{eyebrow}</p>
+      {eyebrow && <p className="text-[11px] leading-[13px] font-semibold tracking-[1.5px] text-brand uppercase">{eyebrow}</p>}
       <h2 className="font-serif text-[35px] leading-[45px]">{title}</h2>
-      <p className="text-sm leading-[23px] text-muted-foreground">{children}</p>
+      {children && <p className="text-sm leading-[23px] text-muted-foreground">{children}</p>}
     </div>
   )
 }
@@ -88,6 +88,18 @@ export function AuthForm({ onSubmit, submit, notice, children, after }) {
       <Button type="submit" disabled={busy} className="h-[54px] w-full font-semibold">{busy ? 'One moment…' : submit}</Button>
       {after}
     </form>
+  )
+}
+
+/** The other way in, as a full-width outlined button: for when it matters as much as the form's own action. */
+export function AlternativeButton({ prompt, to, children }) {
+  return (
+    <div className="grid gap-3 border-t pt-[22px]">
+      <p className="text-center text-xs text-muted-foreground">{prompt}</p>
+      <Button asChild variant="outline" className="h-[54px] w-full border-foreground bg-transparent font-semibold shadow-none">
+        <Link to={to}>{children}</Link>
+      </Button>
+    </div>
   )
 }
 

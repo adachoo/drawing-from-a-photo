@@ -20,8 +20,7 @@ export default function WelcomeLayout() {
             <br />a drawing inside.
           </h1>
           <p className="leading-[26px] text-muted-foreground">
-            Turn a moment you love into something you create. <br className="hidden sm:block" />
-            Your next drawing starts with a photo.
+            With this app, you can turn your photos into artistic sketches.
           </p>
           <BeforeAfter
             before={heroBefore}
