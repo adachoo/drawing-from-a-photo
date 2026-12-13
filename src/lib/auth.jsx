@@ -5,6 +5,17 @@ import { toast } from 'sonner'
 import { configured, getSupabase, previewMode, requireSupabase } from './supabase'
 
 const AuthContext = createContext({ user: null, loading: true })
+
+const RETURNING_KEY = 'dfap-returning'
+
+/** True once someone has been signed in on this browser: the home page then says "Welcome back." */
+export function isReturning() {
+  try {
+    return localStorage.getItem(RETURNING_KEY) === '1'
+  } catch {
+    return false
+  }
+}
 export const useAuth = () => useContext(AuthContext)
 
 export function AuthProvider({ children }) {
@@ -17,6 +28,11 @@ export function AuthProvider({ children }) {
     const apply = (session) =>
       setState((prev) => {
         const user = session?.user ?? null
+        if (user) {
+          try {
+            localStorage.setItem(RETURNING_KEY, '1')
+          } catch {}
+        }
         // token refreshes must not look like a different user
         return !prev.loading && prev.user?.id === user?.id ? prev : { user, loading: false }
       })

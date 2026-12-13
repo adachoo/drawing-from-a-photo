@@ -1,7 +1,7 @@
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router'
 import { Alternative, AuthForm, Field, Intro } from '@/components/auth/parts'
 import { Button } from '@/components/ui/button'
-import { linkError, logOut, safeNext, useAuth } from '@/lib/auth'
+import { isReturning, linkError, logOut, safeNext, useAuth } from '@/lib/auth'
 import { requireSupabase } from '@/lib/supabase'
 
 async function login({ email, password }) {
@@ -36,7 +36,16 @@ export default function Home() {
 
   return (
     <>
-      <Intro title="Welcome back.">A little inspiration is waiting for you.<br />Login to pick up where you left off.</Intro>
+      {isReturning() ? (
+        <Intro title="Welcome back.">A little inspiration is waiting for you.<br />Login to pick up where you left off.</Intro>
+      ) : (
+        // the brief leaves 14px more air above the form here than on the "Welcome back." panel
+        <div className="mb-3.5">
+          <Intro title="Welcome.">
+            <span className="font-semibold">With this app, you can turn your photos into beautiful artistic sketches – something you’ll love!</span>
+          </Intro>
+        </div>
+      )}
       <AuthForm
         submit="Login"
         notice={state?.error ?? linkError()}
