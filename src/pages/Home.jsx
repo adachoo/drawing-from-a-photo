@@ -37,11 +37,11 @@ export default function Home() {
   return (
     <>
       {isReturning() ? (
-        <Intro title="Welcome back.">A little inspiration is waiting for you.<br />Login to pick up where you left off.</Intro>
+        <Intro title="Welcome back.">A little inspiration is waiting for you.<br />Log in to pick up where you left off.</Intro>
       ) : (
         // the brief leaves 14px more air above the form here than on the "Welcome back." panel
         <div className="mb-3.5">
-          <Intro title="Welcome.">
+          <Intro title="Log in or create new account">
             <span className="font-semibold">With this app, you can turn your photos into beautiful artistic sketches – something you’ll love!</span>
           </Intro>
         </div>
