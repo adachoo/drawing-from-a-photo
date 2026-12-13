@@ -17,3 +17,6 @@ dist-single
 
 # Vercel link
 .vercel
+
+# Source originals: commit only the optimised copies in src/
+new_assets
