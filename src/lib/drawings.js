@@ -89,7 +89,7 @@ export async function saveDrawing({ user, renderer, image, presetId, settings, s
 
 export async function listDrawings() {
   const rows = check(
-    (await requireSupabase())
+    await (await requireSupabase())
       .from('drawings')
       .select('id, title, width, height, updated_at, original_path, drawing_path, thumb_path')
       .order('updated_at', { ascending: false }),
