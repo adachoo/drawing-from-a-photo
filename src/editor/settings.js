@@ -1,9 +1,9 @@
 import tonedGray from '@/assets/papers/toned-gray.png'
-import karolinaSrc from '@/assets/presets/karolina.jpg'
+import karolinaSrc from '@/assets/presets/karolina.webp'
 import karolinaThumb from '@/assets/presets/thumb-karolina.jpg'
-import kittensSrc from '@/assets/presets/kittens.jpg'
+import kittensSrc from '@/assets/presets/kittens.webp'
 import kittensThumb from '@/assets/presets/thumb-kittens.jpg'
-import lufioSrc from '@/assets/presets/lufio.jpg'
+import lufioSrc from '@/assets/presets/lufio.webp'
 import lufioThumb from '@/assets/presets/thumb-lufio.jpg'
 
 export const DEFAULTS = {
