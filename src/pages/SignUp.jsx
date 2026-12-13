@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Navigate, useLocation, useSearchParams } from 'react-router'
-import { Alternative, AuthForm, Field, Intro } from '@/components/auth/parts'
+import { Alternative, AuthForm, Field, Intro, NewPasswordField } from '@/components/auth/parts'
 import { safeNext, useAuth } from '@/lib/auth'
 import { requireSupabase } from '@/lib/supabase'
 
@@ -40,7 +40,7 @@ export default function SignUp() {
       <Intro title="Start drawing.">Create an account to turn your photos<br />into drawings and keep them.</Intro>
       <AuthForm submit="Sign Up" onSubmit={signUp}>
         <Field id="email" label="Email address" type="email" autoComplete="email" placeholder="you@example.com" />
-        <Field id="password" label="Password" type="password" autoComplete="new-password" minLength={8} placeholder="At least 8 characters" />
+        <NewPasswordField label="Password" />
       </AuthForm>
       <Alternative prompt="Already have an account?" to={`/${search}`}>Login</Alternative>
     </>

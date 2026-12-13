@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router'
 import { toast } from 'sonner'
-import { Alternative, AuthForm, Field, Intro } from '@/components/auth/parts'
+import { Alternative, AuthForm, Intro, NewPasswordField } from '@/components/auth/parts'
 import { useAuth } from '@/lib/auth'
 import { requireSupabase } from '@/lib/supabase'
 
@@ -30,7 +30,7 @@ export default function ResetPassword() {
     <>
       <Intro title="New password.">Choose a new password for {user.email}.</Intro>
       <AuthForm submit="Save password" onSubmit={save}>
-        <Field id="password" label="New password" type="password" autoComplete="new-password" minLength={8} placeholder="At least 8 characters" />
+        <NewPasswordField label="New password" />
       </AuthForm>
     </>
   )
