@@ -1,7 +1,7 @@
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router'
 import { Alternative, AuthForm, Field, Intro } from '@/components/auth/parts'
 import { Button } from '@/components/ui/button'
-import { linkError, safeNext, useAuth } from '@/lib/auth'
+import { linkError, logOut, safeNext, useAuth } from '@/lib/auth'
 import { requireSupabase } from '@/lib/supabase'
 
 async function login({ email, password }) {
@@ -26,6 +26,10 @@ export default function Home() {
           <Button asChild className="h-[54px] font-semibold"><Link to="/app">Start a new drawing</Link></Button>
           <Button asChild variant="outline" className="h-[54px] shadow-none"><Link to="/gallery">My drawings</Link></Button>
         </div>
+        <p className="flex flex-wrap justify-center gap-x-[5px] border-t pt-[22px] text-xs text-muted-foreground">
+          <span className="max-w-full truncate">Signed in as {user.email}.</span>
+          <button type="button" onClick={logOut} className="font-semibold text-brand hover:underline">Log out</button>
+        </p>
       </>
     )
   }

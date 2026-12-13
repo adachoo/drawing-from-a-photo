@@ -1,7 +1,8 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router'
 import { LoaderCircle } from 'lucide-react'
-import { configured, getSupabase, previewMode } from './supabase'
+import { toast } from 'sonner'
+import { configured, getSupabase, previewMode, requireSupabase } from './supabase'
 
 const AuthContext = createContext({ user: null, loading: true })
 export const useAuth = () => useContext(AuthContext)
@@ -38,6 +39,12 @@ export function AuthProvider({ children }) {
   }, [])
 
   return <AuthContext value={state}>{children}</AuthContext>
+}
+
+/** Ends the session on this device; the auth listener then clears `user`. */
+export async function logOut() {
+  const { error } = await (await requireSupabase()).auth.signOut({ scope: 'local' })
+  if (error) toast.error(error.message)
 }
 
 /** Only follow in-app paths. */
