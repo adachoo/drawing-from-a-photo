@@ -2,6 +2,7 @@
 node_modules
 dist
 dist-single
+dist-ssr
 
 # Secrets: never commit real keys (.env.example holds placeholders only)
 .env
