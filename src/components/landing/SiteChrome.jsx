@@ -41,7 +41,7 @@ export function SiteHeader() {
   return (
     <header className={`${gutter} flex h-20 shrink-0 items-center justify-between gap-3 lg:h-[108px]`}>
       <Link to="/" className="flex items-center gap-[14px] rounded-md text-[19px] font-semibold">
-        <Logo blink />
+        <Logo />
         <span className="max-[560px]:sr-only">Drawing from a Photo</span>
       </Link>
       <AccountNav />
