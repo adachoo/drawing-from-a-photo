@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { inkOn } from '@/engine/style'
-import { COLORS, DEFAULTS, PAPERS, PENCILS, PRESETS, STYLES } from '@/editor/settings'
+import { COLORS, PAPERS, PENCILS, PRESETS, STYLES, startSettings } from '@/editor/settings'
 
 const pct = (v) => `${Math.round(v * 100)}`
 const signed = (v) => (v > 0 ? `+${pct(v)}` : pct(v))
@@ -173,7 +173,7 @@ export default function ControlPanel({ studio }) {
         <Button variant="secondary" size="sm" className="flex-1" title="Same settings, a new hand" onClick={() => update({ seed: Math.floor(Math.random() * 9999) })}>
           <RefreshCw />New strokes
         </Button>
-        <Button variant="ghost" size="sm" className="flex-1" onClick={() => update({ ...DEFAULTS, seed: s.seed })}>
+        <Button variant="ghost" size="sm" className="flex-1" onClick={() => update({ ...startSettings(preset), seed: s.seed })}>
           <RotateCcw />Reset
         </Button>
       </div>

@@ -5,7 +5,7 @@ import { cn } from 'cn'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { handOver } from '@/editor/handoff'
-import { DEFAULTS, PRESETS, encodeSettings } from '@/editor/settings'
+import { PRESETS, encodeSettings, startSettings } from '@/editor/settings'
 import { logOut, useAuth } from '@/lib/auth'
 
 const imageIn = (data) => [...(data?.files ?? [])].find((f) => f.type.startsWith('image/'))
@@ -95,7 +95,7 @@ export default function StartPanel({ member }) {
               key={p.id}
               type="button"
               aria-label={`Try the sample photo: ${p.name}`}
-              onClick={() => navigate(`/app#${encodeSettings(DEFAULTS, p.id)}`)}
+              onClick={() => navigate(`/app#${encodeSettings(startSettings(p), p.id)}`)}
               className="aspect-3/2 overflow-hidden rounded-md bg-muted transition-opacity outline-none hover:opacity-85 focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
               <img src={p.thumb} alt="" width={240} height={160} draggable={false} className="size-full object-cover" />

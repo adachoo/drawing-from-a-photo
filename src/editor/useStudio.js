@@ -8,7 +8,7 @@ import { previewMode } from '@/lib/supabase'
 import { clearDraft, loadDraft, saveDraft } from './draft'
 import { createEraser } from './eraser'
 import { takeOver } from './handoff'
-import { DEFAULTS, PRESETS, decodeSettings, encodeSettings } from './settings'
+import { DEFAULTS, PRESETS, decodeSettings, encodeSettings, startSettings } from './settings'
 
 const findPreset = (id) => PRESETS.find((p) => p.id === id) ?? PRESETS[0]
 const loadPreset = (p) => loadImageUrl(p.src, p.name.toLowerCase())
@@ -71,11 +71,13 @@ export function useStudio({ onNeedAccount }) {
     [eraser],
   )
 
+  /** A sample opens with its own look, unless a link already set one. */
   const choosePreset = useCallback(
-    async (presetId) => {
+    async (presetId, { keepSettings = false } = {}) => {
       const p = findPreset(presetId)
+      const load = async () => ({ image: await loadPreset(p), presetId: p.id, settings: keepSettings ? null : startSettings(p) })
       // a different photo is a new drawing
-      if ((await open(async () => ({ image: await loadPreset(p), presetId: p.id }))) && id) navigate('/app')
+      if ((await open(load)) && id) navigate('/app')
     },
     [open, navigate, id],
   )
@@ -112,7 +114,8 @@ export function useStudio({ onNeedAccount }) {
         if (request.current !== mine + 1) return
       } else toast('Your drawing is still in the browser where you started it.')
     }
-    choosePreset(decodeSettings(location.hash)?.presetId)
+    const link = decodeSettings(location.hash)
+    choosePreset(link?.presetId, { keepSettings: !!link })
   }
 
   // the route decides what's open
@@ -142,7 +145,7 @@ export function useStudio({ onNeedAccount }) {
     const d = hash && decodeSettings(hash)
     if (!d || !photoRef.current.image) return
     setSettings(d.settings)
-    if (d.presetId && d.presetId !== photoRef.current.presetId) choosePreset(d.presetId)
+    if (d.presetId && d.presetId !== photoRef.current.presetId) choosePreset(d.presetId, { keepSettings: true })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hash])
 

@@ -49,11 +49,33 @@ export const PAPERS = [
   { id: 'toned', name: 'Toned grey', color: [0.652, 0.636, 0.608], texture: 1, swatch: tonedGray },
 ]
 
+/** The sample photos. `look` is how each one opens, where it differs from DEFAULTS. */
 export const PRESETS = [
-  { id: 'young-man', name: 'Portrait of a young man', src: youngManSrc, thumb: youngManThumb },
-  { id: 'caroline', name: 'Caroline', src: carolineSrc, thumb: carolineThumb },
-  { id: 'california', name: 'California', src: californiaSrc, thumb: californiaThumb },
+  {
+    id: 'young-man',
+    name: 'Portrait of a young man',
+    src: youngManSrc,
+    thumb: youngManThumb,
+    look: { style: 'contour', thickness: 0.78, density: 1, looseness: 0, detail: 0, light: 0.01, fade: 0.17, paper: 'kraft' },
+  },
+  {
+    id: 'caroline',
+    name: 'Caroline',
+    src: carolineSrc,
+    thumb: carolineThumb,
+    look: { color: 'blue', style: 'engraving', thickness: 0.75, density: 0.52, looseness: 0.29 },
+  },
+  {
+    id: 'california',
+    name: 'California',
+    src: californiaSrc,
+    thumb: californiaThumb,
+    look: { color: 'green', style: 'engraving', thickness: 0.68, density: 0.41, looseness: 0.16 },
+  },
 ]
+
+/** The settings a sample opens with; without one, the standard settings. */
+export const startSettings = (preset) => ({ ...DEFAULTS, ...preset?.look })
 
 const rnd = (a, b) => a + Math.random() * (b - a)
 const pick = (xs) => xs[Math.floor(Math.random() * xs.length)]
