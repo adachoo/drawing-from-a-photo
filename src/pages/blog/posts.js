@@ -7,7 +7,7 @@ export const posts = [
   {
     slug: 'picasso-style-on-the-table',
     series: 'Process 02',
-    title: 'My “Picasso” style on the table',
+    title: 'My favourite style on the table',
     excerpt: 'A week in Antibes, an afternoon at the Picasso Museum, and how my paintings moved off the wall and onto plates and jugs.',
     date: '2026-12-11',
     readingTime: '3 min read',
