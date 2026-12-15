@@ -12,7 +12,7 @@ Turns a photo into a hand-drawn pencil or ink drawing. Vite + React, Tailwind CS
 5. **Run:** `npm run dev`
 
 Without keys, `npm run dev` runs in preview mode: the editor opens without login, and saving is off.
-Production builds always require login.
+In production, anyone can draw and export; saving needs an account.
 
 Supabase's built-in email sender is heavily rate-limited; connect your own SMTP before launch.
 

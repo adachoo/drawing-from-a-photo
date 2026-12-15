@@ -4,14 +4,20 @@ import { toast } from 'sonner'
 import { loadImage, loadImageUrl } from '@/engine/image'
 import { useAuth } from '@/lib/auth'
 import { downloadOriginal, getDrawing, saveDrawing } from '@/lib/drawings'
+import { previewMode } from '@/lib/supabase'
+import { clearDraft, loadDraft, saveDraft } from './draft'
 import { createEraser } from './eraser'
+import { takeOver } from './handoff'
 import { DEFAULTS, PRESETS, decodeSettings, encodeSettings } from './settings'
 
 const findPreset = (id) => PRESETS.find((p) => p.id === id) ?? PRESETS[0]
 const loadPreset = (p) => loadImageUrl(p.src, p.name.toLowerCase())
 
-/** Everything the editor knows: photo, settings, eraser, and the saved drawing it belongs to. */
-export function useStudio() {
+/**
+ * Everything the editor knows: photo, settings, eraser, and the saved drawing it belongs to.
+ * `onNeedAccount` is called when someone without an account wants to save.
+ */
+export function useStudio({ onNeedAccount }) {
   const { id } = useParams()
   const { hash } = useLocation()
   const navigate = useNavigate()
@@ -77,10 +83,37 @@ export function useStudio() {
   const openFile = useCallback(
     async (file) => {
       const name = file.name.replace(/\.[^.]+$/, '') || 'photo'
-      if ((await open(async () => ({ image: await loadImage(file, name), presetId: null }))) && id) navigate('/app')
+      const ok = await open(async () => ({ image: await loadImage(file, name), presetId: null }))
+      if (ok && id) navigate('/app')
+      return ok
     },
     [open, navigate, id],
   )
+
+  /** A new drawing: the photo from the home page, the one kept during sign-up, or a sample. */
+  async function start() {
+    const file = takeOver()
+    const wantsDraft = !file && new URLSearchParams(location.search).has('draft')
+    const mine = request.current
+    if (file) {
+      if (await openFile(file)) return
+      if (request.current !== mine + 1) return // something else was opened meanwhile
+    } else if (wantsDraft) {
+      const d = await loadDraft()
+      if (request.current !== mine) return
+      if (d) {
+        const ok = await open(async () => ({
+          image: d.presetId ? await loadPreset(findPreset(d.presetId)) : await loadImage(d.photo, d.name),
+          presetId: d.presetId,
+          strokes: d.strokes,
+          settings: { ...DEFAULTS, ...d.settings },
+        }))
+        if (ok) return toast('Here’s your drawing. Press Save to keep it.')
+        if (request.current !== mine + 1) return
+      } else toast('Your drawing is still in the browser where you started it.')
+    }
+    choosePreset(decodeSettings(location.hash)?.presetId)
+  }
 
   // the route decides what's open
   useEffect(() => {
@@ -99,7 +132,7 @@ export function useStudio() {
     } else {
       saved.current = null
       setSavedKey(null)
-      if (!photoRef.current.image) choosePreset(decodeSettings(location.hash)?.presetId)
+      if (!photoRef.current.image) start()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id])
@@ -135,7 +168,8 @@ export function useStudio() {
 
   async function save() {
     if (!photo.image || !renderer.current || saving !== null) return
-    if (!user) return toast('Connect Supabase to save drawings (see README).')
+    if (previewMode) return toast('Connect Supabase to save drawings (see README).')
+    if (!user) return onNeedAccount()
     setSaving(0)
     try {
       const row = await saveDrawing({
@@ -152,11 +186,20 @@ export function useStudio() {
       setSavedKey({ settings, strokes: history.strokes })
       navigate(`/app/${row.id}`, { replace: true })
       toast('Saved to My drawings')
+      clearDraft()
     } catch (e) {
       toast.error(`Couldn’t save: ${e.message}`)
     } finally {
       setSaving(null)
     }
+  }
+
+  /** Keeps the drawing in this browser while an email is confirmed. Returns the path that brings it back. */
+  async function keepDraft() {
+    const { image, presetId } = photo
+    const kept =
+      !!image && (await saveDraft({ photo: presetId ? null : image.blob, name: image.name, presetId, settings, strokes: history.strokes }))
+    return kept ? '/app?draft=1' : `/app#${encodeSettings(settings, photo.presetId)}`
   }
 
   return {
@@ -171,6 +214,7 @@ export function useStudio() {
     choosePreset,
     openFile,
     save,
+    keepDraft,
     saving,
     isSaved: savedKey !== null && savedKey.settings === settings && savedKey.strokes === history.strokes,
     shareUrl: () => `${location.origin}/app#${encodeSettings(settings, photo.presetId)}`,

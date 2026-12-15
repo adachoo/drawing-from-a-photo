@@ -8,10 +8,7 @@ import WelcomeLayout from '@/components/landing/WelcomeLayout'
 import BlogLayout from '@/components/blog/BlogLayout'
 import BlogPost from '@/pages/blog/BlogPost'
 import { posts } from '@/pages/blog/posts'
-import Home from '@/pages/Home'
-import SignUp from '@/pages/SignUp'
-import ForgotPassword from '@/pages/ForgotPassword'
-import ResetPassword from '@/pages/ResetPassword'
+import Account, { HomeIndex } from '@/pages/Account'
 
 const Editor = lazy(() => import('@/pages/Editor'))
 const Gallery = lazy(() => import('@/pages/Gallery'))
@@ -42,18 +39,20 @@ export default function App({ router }) {
           <Suspense fallback={<FullPageSpinner />}>
             <Routes>
               <Route element={<WelcomeLayout />}>
-                <Route index element={<Home />} />
-                <Route path="login" element={<Navigate to="/" replace />} />
-                <Route path="signup" element={<SignUp />} />
-                <Route path="forgot-password" element={<ForgotPassword />} />
-                <Route path="reset-password" element={<ResetPassword />} />
+                <Route index element={<HomeIndex />} />
+                <Route path="login" element={<Account mode="login" />} />
+                <Route path="signup" element={<Account mode="signup" />} />
+                <Route path="forgot-password" element={<Account mode="forgot" />} />
+                <Route path="reset-password" element={<Account mode="reset" />} />
               </Route>
               <Route path="blog" element={<BlogLayout />}>
                 <Route index element={<BlogIndex />} />
                 <Route path=":slug" element={<BlogPost />} />
               </Route>
-              <Route element={<RequireAuth />}>
+              <Route element={<RequireAuth savedOnly />}>
                 <Route path="app/:id?" element={<Editor />} />
+              </Route>
+              <Route element={<RequireAuth />}>
                 <Route path="gallery" element={<Gallery />} />
               </Route>
               <Route path="*" element={<Navigate to="/" replace />} />

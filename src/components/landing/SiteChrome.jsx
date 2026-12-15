@@ -9,15 +9,7 @@ export const gutter = 'mx-auto w-full max-w-[1440px] px-5 sm:px-10 xl:px-20'
 
 function AccountNav() {
   const { user } = useAuth()
-  const { pathname, search } = useLocation()
-  const focusLogin = () => {
-    // already here: bring the form into view
-    const field = document.getElementById('email')
-    if (pathname === '/' && field) {
-      field.focus({ preventScroll: true })
-      field.scrollIntoView({ block: 'center', behavior: 'smooth' })
-    }
-  }
+  const { search } = useLocation()
   return (
     <nav className="flex items-center gap-4 text-sm sm:gap-8" aria-label="Main">
       <NavLink
@@ -35,9 +27,9 @@ function AccountNav() {
         </>
       ) : (
         <>
-          <Link to={`/${search}`} onClick={focusLogin} className="font-semibold text-brand hover:underline">Login</Link>
+          <Link to={`/login${search}`} className="font-semibold text-brand hover:underline">Log in</Link>
           <Button asChild variant="outline" className="h-[45px] border-foreground bg-transparent px-4 shadow-none sm:px-[23px]">
-            <Link to={`/signup${search}`}>Sign Up</Link>
+            <Link to={`/signup${search}`}>Sign up</Link>
           </Button>
         </>
       )}

@@ -3,6 +3,7 @@ import { Check, Dices, Download, Link as LinkIcon, LoaderCircle, Save } from 'lu
 import { toast } from 'sonner'
 import AppHeader from '@/components/AppHeader'
 import Tip from '@/components/Tip'
+import AuthDialog from '@/components/auth/AuthDialog'
 import ControlPanel from '@/components/editor/ControlPanel'
 import ExportDialog from '@/components/editor/ExportDialog'
 import Stage from '@/components/editor/Stage'
@@ -10,9 +11,13 @@ import Toolbar from '@/components/editor/Toolbar'
 import { Button } from '@/components/ui/button'
 import { randomSettings } from '@/editor/settings'
 import { useStudio } from '@/editor/useStudio'
+import { isReturning, useAuth } from '@/lib/auth'
 
 export default function Editor() {
-  const studio = useStudio()
+  const { user, loading: signingIn } = useAuth()
+  const [account, setAccount] = useState(null) // null, or the open account dialog: { mode, save }
+  const [saveNow, setSaveNow] = useState(false)
+  const studio = useStudio({ onNeedAccount: () => setAccount({ mode: isReturning() ? 'login' : 'signup', save: true }) })
   const { image, saving, isSaved } = studio
   const [tool, setTool] = useState('view')
   const [brush, setBrush] = useState(70)
@@ -20,6 +25,18 @@ export default function Editor() {
   const [exportOpen, setExportOpen] = useState(false)
 
   useEffect(() => setComparing(false), [image])
+
+  // signed in, here or in the tab the emailed link opened
+  useEffect(() => {
+    if (user) setAccount(null)
+  }, [user])
+  // someone who pressed Save and then logged in right here gets what they asked for
+  useEffect(() => {
+    if (!user || !saveNow) return
+    setSaveNow(false)
+    studio.save()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user, saveNow])
 
   async function share() {
     const url = studio.shareUrl()
@@ -32,7 +49,7 @@ export default function Editor() {
   }
 
   function onKey(e) {
-    if (exportOpen || saving !== null || e.target.closest?.('input, textarea, [contenteditable="true"], [role="menu"]')) return
+    if (exportOpen || account || saving !== null || e.target.closest?.('input, textarea, [contenteditable="true"], [role="menu"]')) return
     const k = e.key.toLowerCase()
     if (e.metaKey || e.ctrlKey) {
       if (k === 'z' || k === 'y') {
@@ -40,7 +57,7 @@ export default function Editor() {
         k === 'y' || e.shiftKey ? studio.eraser.redo() : studio.eraser.undo()
       } else if (k === 's') {
         e.preventDefault()
-        studio.save()
+        if (!signingIn) studio.save()
       }
     } else if (e.altKey) return
     else if (k === 'e') setTool((t) => (t === 'eraser' ? 'view' : 'eraser'))
@@ -50,7 +67,7 @@ export default function Editor() {
     else if (k === ']') setBrush((b) => Math.min(400, Math.round(b * 1.2)))
   }
   function onPaste(e) {
-    if (saving !== null || exportOpen) return
+    if (saving !== null || exportOpen || account) return
     const f = [...(e.clipboardData?.files ?? [])].find((x) => x.type.startsWith('image/'))
     if (f) studio.openFile(f)
   }
@@ -73,7 +90,7 @@ export default function Editor() {
     <>
       {/* the engine must not change under a save in progress */}
       <div className="flex min-h-svh flex-col md:h-svh" inert={saving !== null}>
-        <AppHeader>
+        <AppHeader onAccount={(mode) => setAccount({ mode, save: false })}>
           <Tip label="A combination you might not have tried">
             <Button variant="ghost" size="sm" aria-label="Surprise me" onClick={() => studio.update(randomSettings(studio.settings))}>
               <Dices /><span className="max-sm:hidden">Surprise me</span>
@@ -85,7 +102,7 @@ export default function Editor() {
           <Button variant="outline" size="sm" className="mx-1 shadow-none" aria-label="Export" disabled={!image} onClick={() => setExportOpen(true)}>
             <Download /><span className="max-sm:hidden">Export</span>
           </Button>
-          <Button size="sm" disabled={!image || isSaved || studio.loading} onClick={studio.save}>
+          <Button size="sm" disabled={!image || isSaved || studio.loading || signingIn} onClick={studio.save}>
             {isSaved ? <Check /> : <Save />}{isSaved ? 'Saved' : 'Save'}
           </Button>
         </AppHeader>
@@ -109,6 +126,15 @@ export default function Editor() {
             {saving < 1 ? `Drawing at full size… ${Math.round(saving * 100)}%` : 'Saving…'}
           </div>
         </div>
+      )}
+      {account && (
+        <AuthDialog
+          mode={account.mode}
+          onMode={(mode) => setAccount((a) => ({ ...a, mode }))}
+          onClose={() => setAccount(null)}
+          getNext={studio.keepDraft}
+          onLoggedIn={() => account.save && setSaveNow(true)}
+        />
       )}
       <ExportDialog studio={studio} open={exportOpen} onOpenChange={setExportOpen} />
     </>
