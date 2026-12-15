@@ -9,6 +9,7 @@ import californiaThumb from '@/assets/presets/thumb-california.jpg'
 export const DEFAULTS = {
   medium: 'ink',
   hardness: 4,
+  color: 'black',
   style: 'etching',
   thickness: 0.35,
   density: 0.6,
@@ -22,6 +23,15 @@ export const DEFAULTS = {
 }
 
 export const PENCILS = ['4H', '2H', 'H', 'HB', 'B', '2B', '4B', '6B', '8B']
+
+/** Pencil and ink colours. `tint` sets the hue; inkOn() in engine/style.js sets how dark it is on each paper. */
+export const COLORS = [
+  { id: 'black', name: 'Black' },
+  { id: 'sepia', name: 'Sepia', tint: [0.43, 0.235, 0.13] },
+  { id: 'red', name: 'Red', tint: [0.66, 0.2, 0.12] },
+  { id: 'blue', name: 'Blue', tint: [0.12, 0.29, 0.6] },
+  { id: 'green', name: 'Green', tint: [0.12, 0.37, 0.22] },
+]
 
 export const STYLES = [
   { id: 'etching', name: 'Etching', hint: 'Cross-hatching that wraps around form' },
@@ -56,6 +66,7 @@ export function randomSettings(current) {
   const s = {
     medium,
     hardness: Math.floor(rnd(1, 9)),
+    color: Math.random() < 0.5 ? 'black' : pick(COLORS).id,
     style,
     thickness: r2(rnd(0.12, style === 'engraving' ? 0.5 : 0.75)),
     density: r2(rnd(0.3, 0.92)),
@@ -75,6 +86,7 @@ export function randomSettings(current) {
 const KEYS = {
   medium: 'm',
   hardness: 'h',
+  color: 'k',
   style: 's',
   thickness: 't',
   density: 'd',
@@ -106,6 +118,8 @@ export function decodeSettings(hash) {
   }
   const m = q.get('m')
   s.medium = m === 'pencil' || m === 'ink' ? m : DEFAULTS.medium
+  const k = q.get('k')
+  s.color = COLORS.some((x) => x.id === k) ? k : DEFAULTS.color
   const st = q.get('s')
   s.style = STYLES.some((x) => x.id === st) ? st : DEFAULTS.style
   const p = q.get('p')

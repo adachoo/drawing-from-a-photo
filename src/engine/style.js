@@ -1,4 +1,4 @@
-import { PAPERS } from '@/editor/settings'
+import { COLORS, PAPERS } from '@/editor/settings'
 
 const DEG = Math.PI / 180
 
@@ -123,6 +123,30 @@ const STYLE_DEFS = {
 
 const mix = (a, b, t) => a + (b - a) * t
 
+const toLinear = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+const toSrgb = (v) => (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055)
+const luminance = ([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+/**
+ * The colour of the pencil or ink on a given paper.
+ * Black keeps its own fixed tones. A colour is made lighter or darker until it uses the same share of the
+ * contrast that paper allows, so a drawing is as well exposed on toned grey as on white.
+ */
+export function inkOn(s, paper) {
+  const soft = s.hardness / 8
+  const pencil = s.medium === 'pencil'
+  const tint = COLORS.find((c) => c.id === s.color)?.tint
+  if (!tint) {
+    if (!pencil) return [0.105, 0.09, 0.08]
+    return [mix(0.37, 0.1, soft), mix(0.38, 0.1, soft), mix(0.41, 0.115, soft)]
+  }
+  const share = pencil ? mix(0.62, 0.8, soft) : 0.76
+  const room = (luminance(paper.map(toLinear)) + 0.05) / 0.05 // contrast of pure black on this paper
+  const lin = tint.map(toLinear)
+  const k = (0.05 * room ** (1 - share) - 0.05) / luminance(lin)
+  return lin.map((v) => toSrgb(Math.min(1, v * k)))
+}
+
 /** σ of the narrow DoG gaussian, in units. Changing it re-runs the (cheap) analysis. */
 export function edgeSigma(s) {
   return Math.round(mix(0.9, 2.6, s.thickness) * 100) / 100
@@ -184,7 +208,7 @@ export function uniformsFor(s) {
     },
     vec3: {
       uPaper: paper,
-      uInk: [0.105, 0.09, 0.08],
+      uInk: inkOn(s, paper),
     },
     vec4: {
       uOffsets: d.offsets,

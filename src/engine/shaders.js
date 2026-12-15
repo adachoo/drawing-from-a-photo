@@ -447,8 +447,8 @@ void main() {
     float maxDark = mix(0.6, 0.97, soft);
     float smudge = uSmudge * pow(dPix, 1.5) * mix(0.12, 0.42, soft) * (0.65 + 0.35 * tooth) * (1.0 - m * 0.85);
     float tot = clamp(dep * maxDark + smudge * (1.0 - dep * maxDark), 0.0, 1.0);
-    vec3 graphite = mix(vec3(0.37, 0.38, 0.41), vec3(0.1, 0.1, 0.115), soft);
-    col = mix(paper, graphite, tot);
+    // differs from the legacy app: the pencil's colour comes from inkOn() in style.js
+    col = mix(paper, uInk, tot);
   } else {
     float plate = uPlate * (0.025 + 0.11 * dPix) * (0.55 + 0.9 * fbm(p * 0.015 + uSeed)) * (1.0 - m * 0.85);
     plate += uPlate * 0.05 * edge * fbm(p * 0.01 - uSeed);

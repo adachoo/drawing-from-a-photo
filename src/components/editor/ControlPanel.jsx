@@ -4,7 +4,8 @@ import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { DEFAULTS, PAPERS, PENCILS, PRESETS, STYLES } from '@/editor/settings'
+import { inkOn } from '@/engine/style'
+import { COLORS, DEFAULTS, PAPERS, PENCILS, PRESETS, STYLES } from '@/editor/settings'
 
 const pct = (v) => `${Math.round(v * 100)}`
 const signed = (v) => (v > 0 ? `+${pct(v)}` : pct(v))
@@ -40,6 +41,7 @@ export default function ControlPanel({ studio }) {
   const preset = PRESETS.find((p) => p.id === presetId)
   const ownThumb = image && !presetId ? image.url : null
   const slider = (key) => ({ value: s[key], onChange: (v) => update({ [key]: v }) })
+  const paper = PAPERS.find((p) => p.id === s.paper) ?? PAPERS[0]
   // Radix reports '' when the active item is clicked again
   const toggle = (key) => ({ type: 'single', value: s[key], onValueChange: (v) => v && update({ [key]: v }) })
 
@@ -96,6 +98,25 @@ export default function ControlPanel({ studio }) {
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
+        <div className="grid gap-2.5">
+          <div className="flex items-baseline justify-between">
+            <span className="text-[13px]">Colour</span>
+            <span className="text-xs text-muted-foreground">{COLORS.find((c) => c.id === s.color)?.name}</span>
+          </div>
+          <ToggleGroup {...toggle('color')} aria-label={s.medium === 'pencil' ? 'Pencil colour' : 'Ink colour'} spacing={3}>
+            {COLORS.map((c) => (
+              <ToggleGroupItem
+                key={c.id}
+                value={c.id}
+                aria-label={c.name}
+                title={c.name}
+                className="size-8 min-w-8 rounded-full border-4 p-0 ring-offset-2 ring-offset-card data-[state=on]:ring-2 data-[state=on]:ring-primary"
+                // the colour as it looks on the chosen paper
+                style={{ background: rgb(inkOn({ ...s, color: c.id }, paper.color)), borderColor: rgb(paper.color) }}
+              />
+            ))}
+          </ToggleGroup>
+        </div>
         {s.medium === 'pencil' && (
           <ControlSlider label="Pencil hardness" {...slider('hardness')} max={8} step={1} format={(v) => PENCILS[v]}>
             <div className="flex justify-between text-[11px] text-muted-foreground">
