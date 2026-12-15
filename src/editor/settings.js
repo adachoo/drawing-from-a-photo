@@ -1,10 +1,10 @@
 import tonedGray from '@/assets/papers/toned-gray.png'
 import roadsterSrc from '@/assets/presets/roadster.webp'
 import roadsterThumb from '@/assets/presets/thumb-roadster.jpg'
-import duskSrc from '@/assets/presets/dusk.webp'
-import duskThumb from '@/assets/presets/thumb-dusk.jpg'
-import sailboatSrc from '@/assets/presets/sailboat.webp'
-import sailboatThumb from '@/assets/presets/thumb-sailboat.jpg'
+import carolineSrc from '@/assets/presets/caroline.webp'
+import carolineThumb from '@/assets/presets/thumb-caroline.jpg'
+import californiaSrc from '@/assets/presets/california.webp'
+import californiaThumb from '@/assets/presets/thumb-california.jpg'
 
 export const DEFAULTS = {
   medium: 'ink',
@@ -41,8 +41,8 @@ export const PAPERS = [
 
 export const PRESETS = [
   { id: 'roadster', name: 'Red roadster', src: roadsterSrc, thumb: roadsterThumb },
-  { id: 'dusk', name: 'Beach at dusk', src: duskSrc, thumb: duskThumb },
-  { id: 'sailboat', name: 'Sailboat', src: sailboatSrc, thumb: sailboatThumb },
+  { id: 'caroline', name: 'Caroline', src: carolineSrc, thumb: carolineThumb },
+  { id: 'california', name: 'California', src: californiaSrc, thumb: californiaThumb },
 ]
 
 const rnd = (a, b) => a + Math.random() * (b - a)
