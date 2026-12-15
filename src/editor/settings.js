@@ -1,6 +1,6 @@
 import tonedGray from '@/assets/papers/toned-gray.png'
-import roadsterSrc from '@/assets/presets/roadster.webp'
-import roadsterThumb from '@/assets/presets/thumb-roadster.jpg'
+import youngManSrc from '@/assets/presets/young-man.webp'
+import youngManThumb from '@/assets/presets/thumb-young-man.jpg'
 import carolineSrc from '@/assets/presets/caroline.webp'
 import carolineThumb from '@/assets/presets/thumb-caroline.jpg'
 import californiaSrc from '@/assets/presets/california.webp'
@@ -50,7 +50,7 @@ export const PAPERS = [
 ]
 
 export const PRESETS = [
-  { id: 'roadster', name: 'Red roadster', src: roadsterSrc, thumb: roadsterThumb },
+  { id: 'young-man', name: 'Portrait of a young man', src: youngManSrc, thumb: youngManThumb },
   { id: 'caroline', name: 'Caroline', src: carolineSrc, thumb: carolineThumb },
   { id: 'california', name: 'California', src: californiaSrc, thumb: californiaThumb },
 ]
