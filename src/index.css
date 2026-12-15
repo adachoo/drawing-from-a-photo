@@ -82,6 +82,23 @@
   --radius-md: calc(var(--radius) - 2px); /* 7px, as in Figma */
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+  /* The logo's eyelid, on a 38px logo. One 0.3s blink every 8s, the first 2.5s after the page opens.
+     Like a real lid it closes faster than it opens. Open, it hides behind the drawn lid; closed, it leaves a thin line. */
+  --animate-blink: blink 8s -5.2s infinite;
+  @keyframes blink {
+    0%, 96.25% {
+      clip-path: path("M-4 15C1 10.4 9.4 7.4 19 7.4C28.6 7.4 37 10.4 42 15L41.8 16C37 11.4 28.6 8.4 19 8.4C9.4 8.4 1 11.4 -3.8 16Z");
+      animation-timing-function: ease-in;
+    }
+    97.5%, 98% {
+      clip-path: path("M-4 17C1 12.4 9.4 9.4 19 9.4C28.6 9.4 37 12.4 42 17L41.8 19C37 22.6 28.6 25.4 19 25.4C9.4 25.4 1 22.6 -3.8 19Z");
+      animation-timing-function: ease-out;
+    }
+    100% {
+      clip-path: path("M-4 15C1 10.4 9.4 7.4 19 7.4C28.6 7.4 37 10.4 42 15L41.8 16C37 11.4 28.6 8.4 19 8.4C9.4 8.4 1 11.4 -3.8 16Z");
+    }
+  }
 }
 
 @layer base {
